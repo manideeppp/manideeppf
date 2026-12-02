@@ -1,109 +1,116 @@
-import { motion, useScroll, useTransform } from "framer-motion";
-import { useRef } from "react";
+import { motion } from "framer-motion";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { Briefcase, GraduationCap } from "lucide-react";
+import { useEffect, useRef } from "react";
 import { journey } from "../../data/portfolio";
 import { SectionHeader } from "../ui/SectionHeader";
 
+gsap.registerPlugin(ScrollTrigger);
+
 export function Journey() {
-  const ref = useRef<HTMLDivElement>(null);
+  const containerRef = useRef<HTMLDivElement>(null);
+  const lineRef = useRef<HTMLDivElement>(null);
 
-  const { scrollYProgress } = useScroll({
-    target: ref,
-    offset: ["start end", "end start"],
-  });
+  useEffect(() => {
+    const reducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (reducedMotion || !lineRef.current || !containerRef.current) return;
 
-  const lineHeight = useTransform(scrollYProgress, [0, 1], ["0%", "100%"]);
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        lineRef.current,
+        { scaleY: 0 },
+        {
+          scaleY: 1,
+          ease: "none",
+          scrollTrigger: {
+            trigger: containerRef.current,
+            start: "top 75%",
+            end: "bottom 75%",
+            scrub: 0.6,
+          },
+        }
+      );
+    }, containerRef);
+
+    return () => ctx.revert();
+  }, []);
 
   return (
-    <section
-      id="journey"
-      className="section-padding bg-[var(--color-bg-elevated)]"
-    >
-      <div className="container-main">
+    <section id="journey" className="relative py-16 sm:py-20 px-5 sm:px-8">
+      <div className="max-w-5xl mx-auto space-y-12">
         <SectionHeader
-          label="My Journey"
-          title="Milestones & turning points"
-          subtitle="From university halls to shipping products used by millions."
+          label="Experience & Education"
+          title="Career Timeline"
+          subtitle="From Computer Science foundations at NIT Rourkela to building enterprise Voice AI & cloud platforms."
         />
 
-        <div ref={ref} className="relative">
-          <div className="absolute top-0 left-6 h-full w-px bg-[var(--color-border)] md:left-1/2 md:-translate-x-px">
-            <motion.div
-              className="w-full bg-gradient-to-b from-[var(--color-accent)] to-[var(--color-accent-secondary)]"
-              style={{ height: lineHeight }}
-            />
-          </div>
+        <div ref={containerRef} className="relative pl-8 sm:pl-12 space-y-12">
+          {/* Background track */}
+          <div
+            className="absolute left-3 sm:left-5 top-2 bottom-2 w-px bg-[var(--color-border)]"
+            aria-hidden="true"
+          />
+          {/* Animated GSAP progress line */}
+          <div
+            ref={lineRef}
+            className="absolute left-3 sm:left-5 top-2 bottom-2 w-px bg-gradient-to-b from-[var(--color-accent)] via-[var(--color-accent-secondary)] to-[var(--color-accent-light)] origin-top"
+            aria-hidden="true"
+          />
 
-          <div className="space-y-12">
-            {journey.map((item, i) => (
+          {journey.map((item, idx) => {
+            const isEducation = item.role.toLowerCase().includes("b.tech");
+            const Icon = isEducation ? GraduationCap : Briefcase;
+
+            return (
               <motion.div
-                key={item.year}
-                className={`relative flex flex-col gap-4 md:flex-row md:items-center ${
-                  i % 2 === 0 ? "md:flex-row-reverse" : ""
-                }`}
-                initial={{ opacity: 0, x: i % 2 === 0 ? -40 : 40 }}
+                key={`${item.year}-${item.org}`}
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true, amount: 0.4 }}
-                transition={{
-                  duration: 0.6,
-                  delay: i * 0.1,
-                  ease: [0.22, 1, 0.36, 1],
-                }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.6, delay: idx * 0.1 }}
+                className="relative"
               >
-                <div className="hidden flex-1 md:block" />
+                {/* Timeline Node */}
+                <div className="absolute -left-8 sm:-left-12 top-1 w-6 h-6 sm:w-8 sm:h-8 rounded-full border border-[var(--color-border-hover)] bg-[var(--color-bg-elevated)] flex items-center justify-center text-[var(--color-accent)] shadow-[0_0_20px_-4px_var(--color-accent-glow-strong)]">
+                  <Icon className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                </div>
 
-                <motion.div
-                  className="absolute left-6 z-10 h-3.5 w-3.5 -translate-x-1/2 rounded-full border-2 border-[var(--color-accent)] bg-[var(--color-bg-elevated)] shadow-[0_0_12px_var(--color-accent-glow)] md:left-1/2"
-                  whileInView={{ scale: [0, 1.3, 1] }}
-                  viewport={{ once: true }}
-                  transition={{
-                    duration: 0.4,
-                    delay: i * 0.1 + 0.2,
-                  }}
-                />
-
-                <div className="ml-14 flex-1 md:ml-0">
-                  <motion.div
-                    className="premium-card rounded-2xl p-6 md:max-w-md"
-                    whileHover={{
-                      y: -4,
-                      boxShadow: "var(--shadow-glow)",
-                    }}
-                    data-cursor
-                  >
-                    <span className="font-display text-sm font-bold text-[var(--color-accent)]">
+                {/* Card */}
+                <div className="rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-6 sm:p-8 backdrop-blur-sm hover:border-[var(--color-border-hover)] transition-colors">
+                  <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+                    <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[var(--color-accent)]/10 border border-[var(--color-accent)]/25 text-[var(--color-accent-light)]">
                       {item.year}
                     </span>
-
-                    <h3 className="mt-1 font-display text-lg font-bold">
-                      {item.role}
-                    </h3>
-
-                    <p className="text-sm text-[var(--color-accent-light)]">
+                    <span className="text-xs sm:text-sm font-medium text-[var(--color-text-muted)]">
                       {item.org}
-                    </p>
+                    </span>
+                  </div>
 
-                    {Array.isArray(item.description) ? (
-                      <ul className="mt-4 space-y-2">
-                        {item.description.map((point, index) => (
-                          <li
-                            key={index}
-                            className="flex items-start gap-3 text-sm text-[var(--color-text-muted)]"
-                          >
-                            <span className="mt-2 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-[var(--color-accent)]" />
-                            <span>{point}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p className="mt-3 text-sm text-[var(--color-text-muted)] leading-relaxed">
-                        {item.description}
-                      </p>
-                    )}
-                  </motion.div>
+                  <h3 className="font-display text-xl sm:text-2xl font-bold text-[var(--color-text)] mb-4">
+                    {item.role}
+                  </h3>
+
+                  {Array.isArray(item.description) ? (
+                    <ul className="space-y-2.5 text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
+                      {item.description.map((point, pIdx) => (
+                        <li key={pIdx} className="flex items-start gap-2.5">
+                          <span className="mt-2 w-1.5 h-1.5 rounded-full bg-[var(--color-accent)] shrink-0" />
+                          <span>{point}</span>
+                        </li>
+                      ))}
+                    </ul>
+                  ) : (
+                    <p className="text-sm sm:text-base text-[var(--color-text-muted)] leading-relaxed">
+                      {item.description}
+                    </p>
+                  )}
                 </div>
               </motion.div>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

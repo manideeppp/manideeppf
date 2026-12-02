@@ -1,154 +1,149 @@
 import { motion } from "framer-motion";
-import { ArrowDown } from "lucide-react";
-import { useEffect, useState } from "react";
+import { ArrowDown, ArrowUpRight, Mail, MapPin } from "lucide-react";
+import { lazy, Suspense, useEffect, useState } from "react";
 import { siteConfig, typewriterPhrases } from "../../data/portfolio";
-import { Button } from "../ui/Button";
-import { GradientMesh } from "../effects/GradientMesh";
+
+const HeroScene3D = lazy(() =>
+  import("../effects/HeroScene3D").then((m) => ({
+    default: m.HeroScene3D,
+  }))
+);
 
 export function Hero() {
   const [phraseIndex, setPhraseIndex] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
 
   useEffect(() => {
-    const current = typewriterPhrases[phraseIndex];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < current.length) {
-            setDisplayText(current.slice(0, displayText.length + 1));
-          } else {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setPhraseIndex((i) => (i + 1) % typewriterPhrases.length);
-          }
-        }
-      },
-      isDeleting ? 40 : 80
-    );
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, phraseIndex]);
+    const interval = setInterval(() => {
+      setPhraseIndex((prev) => (prev + 1) % typewriterPhrases.length);
+    }, 3200);
+    return () => clearInterval(interval);
+  }, []);
 
   return (
-    <section className="relative flex min-h-screen items-center section-padding pt-32">
-      <GradientMesh />
-
-      <div className="container-main relative grid items-center gap-12 lg:grid-cols-[1fr_auto] lg:gap-20">
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 1.3, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-        >
+    <section
+      id="hero"
+      className="relative min-h-[92vh] flex items-center justify-center overflow-hidden pt-24 pb-14 px-5 sm:px-8"
+    >
+      <div className="relative z-10 max-w-6xl w-full mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-6 items-center">
+        {/* Left Column: Text & CTAs */}
+        <div className="lg:col-span-7 space-y-6 relative z-20">
+          {/* Status & Location Pill */}
           <motion.div
-            className="premium-card mb-8 inline-flex items-center gap-2.5 rounded-full border border-[var(--color-status)]/20 px-5 py-2.5 text-xs tracking-wide text-[var(--color-text-muted)]"
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ delay: 1.4 }}
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+            className="inline-flex flex-wrap items-center gap-3 px-4 py-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] backdrop-blur-md text-xs sm:text-sm text-[var(--color-text-muted)] shadow-sm"
           >
-            <span className="relative flex h-2.5 w-2.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-[var(--color-status)] opacity-60" />
-              <span className="status-dot relative inline-flex h-2.5 w-2.5 rounded-full bg-[var(--color-status)] shadow-[0_0_10px_var(--color-status-glow)]" />
+            <span className="inline-flex items-center gap-2 text-[var(--color-text)] font-medium">
+              <span className="relative flex h-2 w-2">
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--color-status)] opacity-75" />
+                <span className="relative inline-flex rounded-full h-2 w-2 bg-[var(--color-status)]" />
+              </span>
+              {siteConfig.availability}
             </span>
-            Available for new projects
+            <span className="text-[var(--color-border)]">|</span>
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin className="w-3.5 h-3.5 text-[var(--color-accent-light)]" />
+              {siteConfig.location}
+            </span>
           </motion.div>
 
-          <p className="mb-3 font-body text-xs font-medium uppercase tracking-[0.3em] text-[var(--color-text-subtle)]">
-            {siteConfig.title}
-          </p>
+          {/* Main Name Heading */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.75, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+          >
+            <h1 className="text-3xl sm:text-5xl xl:text-6xl font-bold tracking-tight leading-[1.08] text-[var(--color-text)]">
+              {siteConfig.name.split(" ").slice(0, 2).join(" ")}{" "}
+              <span className="block sm:inline bg-gradient-to-r from-[#F87171] via-[#EF4444] to-[#DC2626] bg-clip-text text-transparent">
+                {siteConfig.name.split(" ").slice(2).join(" ")}
+              </span>
+            </h1>
+          </motion.div>
 
-          <h1 className="font-display text-5xl font-bold leading-[1.02] tracking-tight md:text-7xl lg:text-[5.5rem]">
-            {siteConfig.name.split(" ")[0]}
-            <br />
-            <span className="text-gradient-shimmer">{siteConfig.name.split(" ")[1]}</span>
-          </h1>
-
-          <p className="mt-5 max-w-md font-display text-lg font-medium leading-snug text-[var(--color-text-muted)] md:text-xl">
-            {siteConfig.tagline}
-          </p>
-
-          <div className="mt-5 h-7 font-mono text-base tracking-wide text-[var(--color-accent-light)]">
-            {displayText}
+          {/* Animated Role */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.2, ease: [0.22, 1, 0.36, 1] }}
+            className="h-8 flex items-center text-base sm:text-xl font-medium text-[var(--color-accent-light)]"
+          >
             <motion.span
-              animate={{ opacity: [1, 0] }}
-              transition={{ duration: 0.6, repeat: Infinity }}
-              className="text-[var(--color-accent)]"
+              key={phraseIndex}
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -8 }}
+              transition={{ duration: 0.4 }}
             >
-              |
+              {typewriterPhrases[phraseIndex]}
             </motion.span>
-          </div>
+          </motion.div>
 
-          <p className="mt-6 max-w-lg text-[var(--color-text-muted)] leading-relaxed">
-          </p>
+          {/* Tagline */}
+          <motion.p
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            className="text-base sm:text-lg text-[var(--color-text-muted)] max-w-xl leading-relaxed"
+          >
+            {siteConfig.tagline}
+          </motion.p>
 
-          <div className="mt-12 flex flex-wrap gap-4">
-            <Button href="#work" size="lg" data-cursor>
-              View Work
-            </Button>
-            <Button href="#contact" variant="secondary" size="lg" data-cursor>
-              Let&apos;s Connect
-            </Button>
-          </div>
-        </motion.div>
-
-        <motion.div
-          className="relative mx-auto"
-          initial={{ opacity: 0, scale: 0.85 }}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 1.5, duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-        >
-          <div className="relative h-72 w-72 md:h-96 md:w-96">
-            {/* Outer glow */}
-            <div
-              className="absolute -inset-4 rounded-full opacity-40 blur-2xl"
-              style={{ background: "radial-gradient(circle, var(--color-accent-glow), transparent 70%)" }}
-            />
-            <motion.div
-              className="absolute inset-0 rounded-full p-[2px]"
-              style={{
-                background:
-                  "conic-gradient(from 0deg, #7dd3fc, #38bdf8, #818cf8, #a5b4fc, #7dd3fc)",
-              }}
-              animate={{ rotate: 360 }}
-              transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-            />
-            <div className="absolute inset-[2px] overflow-hidden rounded-full bg-[var(--color-bg)]">
-              <img
-  src="/manideep.png"
-  alt={siteConfig.name}
-className="h-full w-full object-cover object-[center_10%] scale-105"
-/>
-              <div className="absolute inset-0 bg-gradient-to-t from-[var(--color-bg)]/60 via-transparent to-transparent" />
-            </div>
-            <motion.div
-              className="premium-card absolute -right-2 -bottom-2 rounded-2xl px-5 py-3.5 md:-right-4 md:-bottom-4"
-              animate={{ y: [0, -6, 0] }}
-              transition={{ duration: 4, repeat: Infinity, ease: "easeInOut" }}
+          {/* CTA Buttons */}
+          <motion.div
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.7, delay: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            className="flex flex-wrap items-center gap-4 pt-1"
+          >
+            <a
+              href="#work"
+              className="group inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full bg-gradient-to-r from-[#EF4444] to-[#DC2626] border border-[#F87171]/40 text-white font-semibold text-sm sm:text-base shadow-[0_10px_28px_-6px_rgba(239,68,68,0.5)] hover:scale-[1.03] active:scale-[0.98] transition-all duration-200"
             >
-              <p className="text-[0.65rem] uppercase tracking-widest text-[var(--color-text-subtle)]">
-                Based in
-              </p>
-              <p className="font-display text-sm font-semibold text-[var(--color-accent-light)]">
-                {siteConfig.location}
-              </p>
-            </motion.div>
-          </div>
-        </motion.div>
+              View Projects
+              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+            </a>
+            <a
+              href="#contact"
+              className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-card)] backdrop-blur-md text-[var(--color-text)] font-medium text-sm sm:text-base hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-card-hover)] transition-all duration-200 shadow-sm"
+            >
+              <Mail className="w-4 h-4 text-[var(--color-accent-secondary)]" />
+              Contact Me
+            </a>
+          </motion.div>
+        </div>
+
+        {/* Right Column: 3D Monitor Stage */}
+        <div className="lg:col-span-5 lg:-ml-8 h-[340px] sm:h-[420px] lg:h-[500px] w-full relative z-10">
+          <Suspense
+            fallback={
+              <div className="w-full h-full flex items-center justify-center">
+                <div className="w-64 h-64 rounded-full bg-[#EF4444]/20 blur-3xl animate-pulse" />
+              </div>
+            }
+          >
+            <HeroScene3D />
+          </Suspense>
+        </div>
       </div>
 
+      {/* Scroll Indicator */}
       <motion.a
-        href="#stats"
-        className="absolute bottom-10 left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 text-[var(--color-text-subtle)]"
-        animate={{ y: [0, 6, 0] }}
-        transition={{ duration: 2.5, repeat: Infinity }}
-        aria-label="Scroll down"
+        href="#about"
+        aria-label="Scroll to About section"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1, duration: 0.8 }}
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1.5 text-[11px] uppercase tracking-[0.2em] text-[var(--color-text-muted)] hover:text-[var(--color-text)] transition-colors"
       >
-        <span className="text-[0.6rem] uppercase tracking-[0.2em]">Scroll</span>
-        <ArrowDown size={16} className="text-[var(--color-accent)]" />
+        <span>Scroll</span>
+        <motion.div
+          animate={{ y: [0, 5, 0] }}
+          transition={{ repeat: Infinity, duration: 1.8, ease: "easeInOut" }}
+        >
+          <ArrowDown className="w-4 h-4" />
+        </motion.div>
       </motion.a>
     </section>
   );

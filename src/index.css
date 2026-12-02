@@ -4,26 +4,26 @@
   --font-display: "Syne", system-ui, sans-serif;
   --font-body: "DM Sans", system-ui, sans-serif;
 
-  /* Arctic Slate — cool, premium & sleek */
-  --color-bg: #05060a;
-  --color-bg-elevated: #0b0d14;
-  --color-bg-card: rgba(255, 255, 255, 0.03);
-  --color-bg-card-hover: rgba(255, 255, 255, 0.055);
-  --color-border: rgba(148, 163, 184, 0.1);
-  --color-border-hover: rgba(110, 231, 247, 0.3);
-  --color-border-subtle: rgba(255, 255, 255, 0.05);
-  --color-text: #e8ecf4;
-  --color-text-muted: #8b95a8;
-  --color-text-subtle: #565f72;
-  --color-accent: #38bdf8;
-  --color-accent-light: #7dd3fc;
-  --color-accent-secondary: #818cf8;
-  --color-accent-tertiary: #a5b4fc;
-  --color-accent-glow: rgba(56, 189, 248, 0.22);
-  --color-accent-glow-strong: rgba(56, 189, 248, 0.4);
-  --color-status: #4ade80;
-  --color-status-glow: rgba(74, 222, 128, 0.55);
-  --color-on-accent: #05060a;
+  /* Premium Black & Red Theme */
+  --color-bg: #050507;
+  --color-bg-elevated: #0B0B10;
+  --color-bg-card: rgba(18, 18, 24, 0.72);
+  --color-bg-card-hover: rgba(28, 20, 24, 0.9);
+  --color-border: rgba(239, 68, 68, 0.22);
+  --color-border-hover: rgba(239, 68, 68, 0.65);
+  --color-border-subtle: rgba(255, 255, 255, 0.07);
+  --color-text: #F8FAFC;
+  --color-text-muted: #94A3B8;
+  --color-text-subtle: #64748B;
+  --color-accent: #EF4444;
+  --color-accent-light: #F87171;
+  --color-accent-secondary: #DC2626;
+  --color-accent-tertiary: #991B1B;
+  --color-accent-glow: rgba(239, 68, 68, 0.25);
+  --color-accent-glow-strong: rgba(220, 38, 38, 0.45);
+  --color-status: #22C55E;
+  --color-status-glow: rgba(34, 197, 94, 0.45);
+  --color-on-accent: #FFFFFF;
 
   --radius-sm: 0.5rem;
   --radius-md: 0.75rem;
@@ -54,32 +54,41 @@
     margin: 0;
     font-family: var(--font-body);
     background-color: var(--color-bg);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(220, 38, 38, 0.16) 0%, transparent 42%),
+      radial-gradient(circle at 85% 22%, rgba(153, 27, 27, 0.18) 0%, transparent 45%),
+      radial-gradient(circle at 75% 68%, rgba(239, 68, 68, 0.12) 0%, transparent 42%),
+      radial-gradient(circle at 20% 85%, rgba(127, 29, 29, 0.15) 0%, transparent 45%);
+    background-attachment: fixed;
     color: var(--color-text);
     overflow-x: hidden;
     transition: background-color 0.5s ease, color 0.5s ease;
   }
 
   body.light {
-    --color-bg: #f4f6fa;
-    --color-bg-elevated: #ffffff;
-    --color-bg-card: rgba(5, 6, 10, 0.03);
-    --color-bg-card-hover: rgba(5, 6, 10, 0.06);
-    --color-border: rgba(100, 116, 139, 0.15);
-    --color-border-hover: rgba(14, 165, 233, 0.35);
-    --color-text: #0f1419;
-    --color-text-muted: #4b5563;
-    --color-text-subtle: #9ca3af;
-    --color-accent: #0284c7;
-    --color-accent-light: #0ea5e9;
-    --color-accent-secondary: #6366f1;
-    --color-accent-tertiary: #818cf8;
-    --color-accent-glow: rgba(14, 165, 233, 0.15);
-    --color-accent-glow-strong: rgba(14, 165, 233, 0.28);
+    --color-bg: #F8FAFC;
+    --color-bg-elevated: #FFFFFF;
+    --color-bg-card: rgba(255, 255, 255, 0.85);
+    --color-bg-card-hover: rgba(255, 255, 255, 0.98);
+    --color-border: rgba(220, 38, 38, 0.2);
+    --color-border-hover: rgba(220, 38, 38, 0.55);
+    --color-text: #0F172A;
+    --color-text-muted: #475569;
+    --color-text-subtle: #94A3B8;
+    --color-accent: #DC2626;
+    --color-accent-light: #EF4444;
+    --color-accent-secondary: #B91C1C;
+    --color-accent-tertiary: #FCA5A5;
+    --color-accent-glow: rgba(220, 38, 38, 0.16);
+    --color-accent-glow-strong: rgba(220, 38, 38, 0.3);
     --color-status: #16a34a;
     --color-status-glow: rgba(22, 163, 74, 0.4);
     --color-on-accent: #ffffff;
     --shadow-card: 0 8px 40px -12px rgba(0, 0, 0, 0.1);
     --shadow-inset-top: inset 0 1px 0 0 rgba(255, 255, 255, 0.9);
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(254, 202, 202, 0.45) 0%, transparent 42%),
+      radial-gradient(circle at 85% 22%, rgba(254, 226, 226, 0.5) 0%, transparent 45%);
   }
 
   ::selection {

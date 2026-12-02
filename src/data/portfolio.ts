@@ -17,10 +17,9 @@ export const siteConfig = {
 };
 
 export const typewriterPhrases = [
-  "Software Engineer @ Airtel Digital",
   "Voicebot Backend Developer",
-  "Conversational AI Engineer",
-
+  "Voice AI Engineer",
+  "Cloud Platform Builder",
 ];
 
 export const stats = [
@@ -183,40 +182,46 @@ export type TechItem = {
   name: string;
   slug: string;
   color: string;
+  proficiency: string;
+  usage: string;
 };
 
 export const techStack: Record<string, TechItem[]> = {
   Languages: [
-    { name: "Java", slug: "java", color: "007396" },
-    { name: "C", slug: "c", color: "A8B9CC" },
-    { name: "C++", slug: "cplusplus", color: "00599C" },
-    { name: "Python", slug: "python", color: "3776AB" },
+    { name: "Java", slug: "java", color: "007396", proficiency: "Expert", usage: "Core language for Airtel Voicebot and internal cloud microservices." },
+    { name: "Python", slug: "python", color: "3776AB", proficiency: "Advanced", usage: "LLM experimentation, scripting, and AI pipeline automation." },
+    { name: "C++", slug: "cplusplus", color: "00599C", proficiency: "Advanced", usage: "High-performance algorithms and competitive programming." },
+    { name: "C", slug: "c", color: "A8B9CC", proficiency: "Proficient", usage: "Systems programming and static analysis tooling." },
+    { name: "TypeScript", slug: "typescript", color: "3178C6", proficiency: "Advanced", usage: "Type-safe full-stack web applications and interactive UIs." },
   ],
   Frameworks: [
-    { name: "React", slug: "react", color: "61DAFB" },
-    { name: "Framer Motion", slug: "framer", color: "0055FF" },
+    { name: "React", slug: "react", color: "61DAFB", proficiency: "Advanced", usage: "Built Swachitram, Fuko, and interactive 3D web experiences." },
+    { name: "Framer Motion", slug: "framer", color: "0055FF", proficiency: "Advanced", usage: "Fluid UI transitions and gesture-driven micro-interactions." },
+    { name: "Tailwind CSS", slug: "tailwindcss", color: "06B6D4", proficiency: "Advanced", usage: "Rapid, responsive design systems across web projects." },
+    { name: "Three.js", slug: "threedotjs", color: "FFFFFF", proficiency: "Proficient", usage: "Interactive 3D scenes, lighting, and WebGL experiences." },
+    { name: "Node.js", slug: "nodedotjs", color: "339933", proficiency: "Proficient", usage: "Backend APIs and full-stack JavaScript services." },
   ],
   Backend: [
-    { name: "Spring Boot", slug: "springboot", color: "6DB33F" },
-    { name: "REST APIs", slug: "swagger", color: "85EA2D" },
-    //{ name: "Apache Kafka", slug: "apachekafka", color: "231F20" },
-    //{ name: "Redis", slug: "redis", color: "FF4438" },
-    //{ name: "PostgreSQL", slug: "postgresql", color: "4169E1" },
-    //{ name: "gRPC", slug: "grpc", color: "244C5A" },
-    { name: "OpenAI", slug: "openai", color: "412991" },
+    { name: "Spring Boot", slug: "springboot", color: "6DB33F", proficiency: "Expert", usage: "Production-grade backend services for Airtel Digital platforms." },
+    { name: "REST APIs", slug: "swagger", color: "85EA2D", proficiency: "Expert", usage: "Designed scalable, documented APIs for Voicebot workflows." },
+    { name: "OpenAI", slug: "openai", color: "FFFFFF", proficiency: "Advanced", usage: "Intent recognition and entity extraction across multiple LLMs." },
+    { name: "PostgreSQL", slug: "postgresql", color: "4169E1", proficiency: "Proficient", usage: "Relational data modeling and transactional backend storage." },
+    { name: "MongoDB", slug: "mongodb", color: "47A248", proficiency: "Proficient", usage: "NoSQL document storage for full-stack web applications." },
   ],
   Tools: [
-    { name: "Git", slug: "git", color: "F05032" },
-    { name: "VS Code", slug: "visualstudiocode", color: "007ACC" },
-    { name: "IntelliJ IDEA", slug: "intellijidea", color: "000000" },
-    { name: "Postman", slug: "postman", color: "FF6C37" },
-    { name: "Grafana", slug: "grafana", color: "F46800" },
-    { name: "Kibana", slug: "kibana", color: "005571" },
+    { name: "Git", slug: "git", color: "F05032", proficiency: "Expert", usage: "Version control and collaborative workflows across teams." },
+    { name: "VS Code", slug: "visualstudiocode", color: "007ACC", proficiency: "Expert", usage: "Primary editor for TypeScript, React, and Python." },
+    { name: "IntelliJ IDEA", slug: "intellijidea", color: "FFFFFF", proficiency: "Expert", usage: "Daily IDE for Java and Spring Boot enterprise development." },
+    { name: "Postman", slug: "postman", color: "FF6C37", proficiency: "Expert", usage: "API testing, debugging, and automated collection runs." },
+    { name: "Grafana", slug: "grafana", color: "F46800", proficiency: "Advanced", usage: "Real-time service observability and latency dashboards." },
+    { name: "Kibana", slug: "kibana", color: "005571", proficiency: "Advanced", usage: "Log aggregation and troubleshooting production incidents." },
   ],
   Cloud: [
-    { name: "Docker", slug: "docker", color: "2496ED" },
-    { name: "Kubernetes", slug: "kubernetes", color: "326CE5" },
-    { name: "Vercel", slug: "vercel", color: "E8E8E8" },
+    { name: "Docker", slug: "docker", color: "2496ED", proficiency: "Advanced", usage: "Containerized microservices for consistent deployments." },
+    { name: "Kubernetes", slug: "kubernetes", color: "326CE5", proficiency: "Advanced", usage: "Orchestrating scalable workloads on Airtel's cloud platform." },
+    { name: "Vercel", slug: "vercel", color: "FFFFFF", proficiency: "Advanced", usage: "Zero-config CI/CD and edge hosting for web apps." },
+    { name: "SonarQube", slug: "sonarqube", color: "4E9BCD", proficiency: "Proficient", usage: "Automated code quality and security analysis pipelines." },
+    { name: "Linux", slug: "linux", color: "FCC624", proficiency: "Advanced", usage: "Server administration, Bash scripting, and cloud environments." },
   ],
 };
 
@@ -261,8 +266,7 @@ export const testimonials = [
 export const navLinks = [
   { label: "About", href: "#about" },
   { label: "Journey", href: "#journey" },
+  { label: "Skills", href: "#skills" },
   { label: "Work", href: "#work" },
-  { label: "Testimonials", href: "#testimonials" },
-  { label: "Process", href: "#process" },
   { label: "Contact", href: "#contact" },
 ];

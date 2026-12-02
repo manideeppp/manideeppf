@@ -1,103 +1,96 @@
 import { motion } from "framer-motion";
-import { Download, Mail, MapPin } from "lucide-react";
+import { ArrowUpRight, Code2, Globe, Mail, MapPin } from "lucide-react";
 import { siteConfig } from "../../data/portfolio";
 import { SectionHeader } from "../ui/SectionHeader";
-import { LinkedInIcon } from "../ui/SocialIcons";
 
 export function ContactGrid() {
+  const contactCards = [
+    {
+      label: "Email",
+      value: siteConfig.email,
+      href: `mailto:${siteConfig.email}`,
+      icon: Mail,
+    },
+    {
+      label: "GitHub",
+      value: "github.com/manideeppp",
+      href: siteConfig.social.github,
+      icon: Code2,
+    },
+    {
+      label: "LinkedIn",
+      value: "LinkedIn Profile",
+      href: siteConfig.social.linkedin,
+      icon: Globe,
+    },
+    {
+      label: "Location",
+      value: siteConfig.location,
+      href: "",
+      icon: MapPin,
+    },
+  ];
+
   return (
-    <section id="contact" className="section-padding bg-[var(--color-bg-elevated)]">
-      <div className="container-main">
+    <section id="contact" className="relative py-16 sm:py-20 px-5 sm:px-8">
+      <div className="max-w-5xl mx-auto space-y-10">
         <SectionHeader
-          label="Contact"
-          title="Get in touch"
-          subtitle="Reach out by email or LinkedIn — I typically respond within 24 hours."
+          label="Get In Touch"
+          title="Let's Connect"
+          subtitle="Reach out directly via email or connect on GitHub and LinkedIn."
         />
 
-        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {/* Email */}
-          <motion.a
-            href={`mailto:${siteConfig.email}`}
-            className="premium-card glass-hover rounded-2xl p-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-            whileHover={{ y: -4 }}
-            data-cursor
-          >
-            <Mail size={20} className="text-[var(--color-accent)]" />
-            <p className="mt-3 text-xs text-[var(--color-text-subtle)]">Email</p>
-            <p className="mt-1 text-sm font-medium break-all">{siteConfig.email}</p>
-          </motion.a>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5">
+          {contactCards.map((card, idx) => {
+            const Icon = card.icon;
+            const inner = (
+              <div className="group flex items-center justify-between rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-card)] p-5 sm:p-6 backdrop-blur-md shadow-[var(--shadow-card)] hover:border-[var(--color-border-hover)] hover:bg-[var(--color-bg-card-hover)] transition-all duration-300">
+                <div className="flex items-center gap-4 min-w-0">
+                  <div className="w-12 h-12 rounded-xl bg-[var(--color-bg-elevated)] border border-[var(--color-border)] flex items-center justify-center text-[var(--color-accent)] shadow-sm group-hover:scale-105 transition-transform shrink-0">
+                    <Icon className="w-5 h-5" />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="text-xs font-semibold uppercase tracking-wider text-[var(--color-text-muted)]">
+                      {card.label}
+                    </p>
+                    <p className="text-sm sm:text-base font-semibold text-[var(--color-text)] truncate">
+                      {card.value}
+                    </p>
+                  </div>
+                </div>
+                {card.href && (
+                  <ArrowUpRight className="w-4 h-4 text-[var(--color-text-muted)] group-hover:text-[var(--color-text)] group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-all shrink-0 ml-2" />
+                )}
+              </div>
+            );
 
-          {/* LinkedIn */}
-          <motion.a
-            href={siteConfig.social.linkedin}
-            className="premium-card glass-hover rounded-2xl p-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.15 }}
-            whileHover={{ y: -4 }}
-            data-cursor
-          >
-            <LinkedInIcon size={20} className="text-[var(--color-accent)]" />
-            <p className="mt-3 text-xs text-[var(--color-text-subtle)]">LinkedIn</p>
-            <p className="mt-1 text-sm font-medium break-all">Connect on LinkedIn</p>
-          </motion.a>
-
-          {/* Resume */}
-          <motion.a
-            href={siteConfig.resumeUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="premium-card glass-hover rounded-2xl p-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-            whileHover={{ y: -4 }}
-            data-cursor
-          >
-            <Download size={20} className="text-[var(--color-accent)]" />
-            <p className="mt-3 text-xs text-[var(--color-text-subtle)]">Resume</p>
-            <p className="mt-1 text-sm font-medium">Download Resume</p>
-          </motion.a>
-
-          {/* Location */}
-          <motion.div
-            className="premium-card rounded-2xl p-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.25 }}
-          >
-            <MapPin size={20} className="text-[var(--color-accent)]" />
-            <p className="mt-3 text-xs text-[var(--color-text-subtle)]">Location</p>
-            <p className="mt-1 text-sm font-medium">{siteConfig.location}</p>
-          </motion.div>
-
-          {/* Availability */}
-          <motion.div
-            className="premium-card rounded-2xl p-5"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.3 }}
-          >
-            <div className="flex items-center gap-2">
-              <motion.span
-                className="status-dot h-2.5 w-2.5 rounded-full bg-[var(--color-status)] shadow-[0_0_10px_var(--color-status-glow)]"
-                animate={{ scale: [1, 1.3, 1] }}
-                transition={{ duration: 2, repeat: Infinity }}
-              />
-              <span className="text-sm font-medium text-[var(--color-status)]">{siteConfig.availability}</span>
-            </div>
-            <p className="mt-3 text-xs text-[var(--color-text-muted)]">
-              Freelance, contract, and full-time opportunities welcome.
-            </p>
-          </motion.div>
+            return (
+              <motion.div
+                key={card.label}
+                initial={{ opacity: 0, y: 16 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.2 }}
+                transition={{ duration: 0.5, delay: idx * 0.08 }}
+              >
+                {card.href ? (
+                  <a
+                    href={card.href}
+                    target={card.href.startsWith("http") ? "_blank" : undefined}
+                    rel={
+                      card.href.startsWith("http")
+                        ? "noopener noreferrer"
+                        : undefined
+                    }
+                    className="block"
+                  >
+                    {inner}
+                  </a>
+                ) : (
+                  inner
+                )}
+              </motion.div>
+            );
+          })}
         </div>
       </div>
     </section>

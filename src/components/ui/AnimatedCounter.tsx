@@ -20,7 +20,7 @@ export function AnimatedCounter({ value, suffix = "", duration = 2 }: AnimatedCo
   }, [isInView, value, count, duration]);
 
   return (
-    <span ref={ref} className="font-display text-4xl font-bold text-gradient md:text-5xl">
+    <span ref={ref} className="font-display text-2xl sm:text-3xl font-bold text-[var(--color-text)] whitespace-nowrap">
       <motion.span>{rounded}</motion.span>
       {suffix}
     </span>
